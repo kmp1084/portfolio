@@ -35,7 +35,7 @@ export class SidePanel {
           const topmost = this.sections.find((s) => visible.has(s.id));
           if (topmost) this.activeId.set(topmost.id);
         },
-        { rootMargin: '-25% 0px -60% 0px' }
+        { rootMargin: '-10% 0px -80% 0px' }
       );
 
       for (const s of this.sections) {
