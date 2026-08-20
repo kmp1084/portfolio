@@ -1,0 +1,24 @@
+:host { display: block; }
+
+section { margin-bottom: var(--space-5); }
+
+h2 {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 400;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 var(--space-2);
+}
+
+.blurb { color: var(--text-muted); max-width: var(--measure); margin: 0 0 var(--space-2); }
+
+.email a {
+  font-family: var(--font-mono);
+  font-size: var(--step-1);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.email a:hover { text-decoration: underline; }

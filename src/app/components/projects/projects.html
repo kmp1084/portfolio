@@ -1,0 +1,33 @@
+<section id="projects">
+    <h2>Projects</h2>
+
+    @for (p of items; track p.slug) {
+    <article class="project">
+        <p class="year">{{ p.year }}</p>
+
+        <div class="detail">
+            <h3>{{ p.name }}</h3>
+            @if (p.thumbnail) {
+            <img class="shot" [src]="'/' + p.thumbnail" [alt]="p.name + ' — the running application'" width="960" height="467" loading="lazy" decoding="async" />
+            }
+            <p class="summary">{{ p.summary }}</p>
+
+            @if (p.bullets) {
+            <ul class="bullets">
+                @for (b of p.bullets; track $index) {
+                <li>{{ b }}</li>
+                }
+            </ul>
+            }
+
+            <app-tags [items]="p.tech" />
+
+            <ul class="links">
+                @for (l of p.links; track l.href) {
+                <li><a [href]="l.href" target="_blank" rel="noopener noreferrer">{{ l.label }}</a></li>
+                }
+            </ul>
+        </div>
+    </article>
+    }
+</section>

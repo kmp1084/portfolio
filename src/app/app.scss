@@ -1,0 +1,15 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--panel-w) minmax(0, 1fr);
+  gap: var(--space-5);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3);
+}
+
+main { padding-bottom: 50vh; }
+
+@media (max-width: 60rem) {
+  .shell { grid-template-columns: 1fr; gap: var(--space-4); }
+  app-side-panel { position: static; }
+}

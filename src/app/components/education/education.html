@@ -1,0 +1,23 @@
+<section id="education">
+  <h2>Education</h2>
+
+  @for (e of items; track e.institution) {
+    <article class="degree">
+      <p class="year">{{ e.year }}</p>
+
+      <div class="detail">
+        <h3>
+          @if (e.href) {
+            <a [href]="e.href" target="_blank" rel="noopener noreferrer">{{ e.institution }}</a>
+          } @else {
+            {{ e.institution }}
+          }
+        </h3>
+        <p class="qualification">{{ e.degree }}, {{ e.field }}</p>
+        @if (e.location) {
+          <p class="location">{{ e.location }}</p>
+        }
+      </div>
+    </article>
+  }
+</section>

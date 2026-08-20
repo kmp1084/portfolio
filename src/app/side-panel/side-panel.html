@@ -1,0 +1,23 @@
+<h1>{{ profile.name }}</h1>
+<p class="tagline">{{ profile.tagline }}</p>
+
+<nav class="sections" aria-label="Page sections">
+    <ul>
+        @for (s of sections; track s.id) {
+        <li>
+            <a [href]="'#' + s.id" [class.active]="activeId() === s.id"
+                [attr.aria-current]="activeId() === s.id ? 'location' : null">{{ s.label }}</a>
+        </li>
+        }
+    </ul>
+</nav>
+
+<nav class="elsewhere" aria-label="Elsewhere">
+    <ul>
+        @for (link of profile.links; track link.href) {
+        <li>
+            <a [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+        </li>
+        }
+    </ul>
+</nav>

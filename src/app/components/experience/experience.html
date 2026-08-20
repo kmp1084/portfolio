@@ -1,0 +1,46 @@
+<section id="experience">
+    <h2>Experience</h2>
+
+    @for (job of jobs; track job.company) {
+    <article class="job">
+        <p class="period">{{ formatPeriod(job.period) }}</p>
+
+        <div class="detail">
+            @for (role of job.roles; track role.title; let first = $first) {
+            @if (first) {
+            <h3>{{ role.title }} <span class="at">{{ job.company }}</span></h3>
+            } @else {
+            <p class="prior-role">{{ role.title }}</p>
+            }
+            }
+
+            @if (job.industry || job.location) {
+            <p class="company">
+                @if (job.industry) { <span>{{ job.industry }}</span> }
+                @if (job.location) { <span>{{ job.location }}</span> }
+            </p>
+            }
+
+            @if (job.summary) {
+            <p class="summary">{{ job.summary }}</p>
+            }
+
+            @for (part of job.sections; track $index) {
+            @if (part.heading) {
+            <h4>{{ part.heading }}</h4>
+            }
+            <ul class="bullets">
+                @for (bullet of part.bullets; track $index) {
+                <li>{{ bullet }}</li>
+                }
+            </ul>
+            @if (part.tech) {
+            <app-tags [items]="part.tech" />
+            }
+            }
+
+            <app-tags [items]="job.tech" />
+        </div>
+    </article>
+    }
+</section>
