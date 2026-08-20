@@ -30,6 +30,9 @@
               }
             ],
             "styles": [
+              "@fontsource/ibm-plex-sans/latin-400.css",
+              "@fontsource/ibm-plex-sans/latin-500.css",
+              "@fontsource/ibm-plex-mono/latin-400.css",
               "src/styles.scss"
             ],
             "server": "src/main.server.ts",
