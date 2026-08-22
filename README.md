@@ -1,59 +1,96 @@
 # Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.5.
+![CI](https://github.com/kmp1084/portfolio/actions/workflows/ci.yml/badge.svg)
 
-## Development server
+My personal site — experience, projects, and how to reach me.
 
-To start a local development server, run:
+**🌐 Live:** https://pawankompally.netlify.app
+
+A deliberately small, fast, statically rendered site. Scores 100 for Performance,
+Accessibility, Best Practices and SEO in Lighthouse, and ships no JavaScript that the
+first paint depends on.
+
+## Why Angular for a static site
+
+An unusual choice, so the reasoning is worth stating.
+
+Angular is built for applications, and a portfolio is a document. But `outputMode: "static"`
+turns the build into a **static site generator**: every route is rendered to real HTML at
+build time and **no Node server is emitted**. The output is plain files on a CDN, with the
+same deployment profile as any static site.
+
+What that buys:
+
+- **Content paints before the framework loads.** The largest contentful paint on this site
+  is a paragraph of prerendered HTML, not something JavaScript assembled after arriving.
+- Components, typed data and the Angular toolchain during development.
+- No runtime server to pay for, monitor, or keep patched.
+
+The cost is honest: roughly 80&nbsp;KB of compressed framework JavaScript that a
+hand-written page wouldn't ship. Because the page is prerendered, that delays
+interactivity rather than reading.
+
+## Content is data, not markup
+
+Everything the site displays lives in typed data files under `src/app/content/`. Components
+render; they never contain content. Adding a project is one entry in `projects.ts` — no
+templates touched.
+
+That constraint is deliberate. A portfolio that's expensive to update doesn't get updated.
+
+## Repository structure
+
+| Path                   | Contents                                                     |
+| ---------------------- | ------------------------------------------------------------ |
+| `src/app/content/`     | Site data and its types — profile, experience, projects, education |
+| `src/app/components/`  | One component per section, plus a reusable tag list           |
+| `src/app/side-panel/`  | Sticky identity panel and section navigation                  |
+| `src/app/pages/home/`  | The single routed page                                        |
+| `public/`              | Served as-is — résumé PDF, images, icons                      |
+| `design/`              | Source assets for derived images; not deployed                |
+
+## Tech stack
+
+- **Angular 22** — standalone components, signals, zoneless change detection
+- **TypeScript**, **SCSS** with design tokens as custom properties
+- **IBM Plex Sans / Mono**, self-hosted, latin subset only
+- **Vitest** for unit tests
+- **Netlify** — build on push, deploy to CDN
+
+No UI framework and no CSS framework. The whole stylesheet is a few hundred lines.
+
+## Accessibility
+
+Built in rather than retrofitted: a heading hierarchy with no skipped levels, landmark
+regions, a skip link, visible focus indicators, a reduced-motion guard, and every
+foreground/background pair checked against WCAG AA contrast ratios before it was used.
+
+Section navigation highlights the current section via `IntersectionObserver`, set up inside
+`afterNextRender` so it never runs during prerendering — where browser APIs don't exist.
+
+## Getting started
 
 ```bash
-ng serve
+npm install
+npm start          # dev server on http://localhost:4200
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Testing
 
 ```bash
-ng generate component component-name
+npm test           # watch mode
+ng test --watch=false
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Building and deploying
 
 ```bash
-ng generate --help
+npm run build      # static output in dist/portfolio/browser
 ```
 
-## Building
-
-To build the project run:
+Pushing to `main` triggers a Netlify build and deploy. To publish a local build without
+consuming build minutes:
 
 ```bash
-ng build
+netlify deploy --prod --dir=dist/portfolio/browser
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

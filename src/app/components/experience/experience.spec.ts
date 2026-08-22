@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Experience } from './experience';
+import { ExperienceSection } from './experience';
 
-describe('Experience', () => {
-  let component: Experience;
-  let fixture: ComponentFixture<Experience>;
+describe('ExperienceSection', () => {
+  let component: ExperienceSection;
+  let fixture: ComponentFixture<ExperienceSection>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Experience],
+      imports: [ExperienceSection],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Experience);
+    fixture = TestBed.createComponent(ExperienceSection);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
